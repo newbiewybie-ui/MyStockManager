@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b35"><title>My Stock Manager Online</title>
+<style>
+:root{--g:#176b57;--ink:#17312d;--muted:#71817d;--bg:#f3f6f5;--line:#e2e9e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif}header{background:#123b35;color:#fff;padding:18px}header h1{font-size:20px;margin:0}header p{font-size:12px;color:#c8ddd7;margin:4px 0 0}main{max-width:780px;margin:auto;padding:14px 12px 40px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}h2{font-size:16px;margin:0 0 12px}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select{width:100%;padding:12px;border:1px solid #d5e0dc;border-radius:10px;font:inherit;background:white}button{font:inherit;cursor:pointer}.primary{background:var(--g);color:white;border:0;border-radius:10px;padding:12px;width:100%;margin-top:12px}.secondary{background:#e7f3ef;color:var(--g);border:0;border-radius:9px;padding:9px 12px}.danger{background:#fff0f0;color:#b64242;border:0;border-radius:9px;padding:8px}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#f2f7f5;padding:12px;border-radius:10px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:22px}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#e6eeeb;padding:4px;border-radius:10px;margin-bottom:12px}.nav button{border:0;background:none;padding:9px 2px;font-size:11px;border-radius:8px}.nav button.active{background:white;color:var(--g);font-weight:bold}.item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.item:last-child{border:0}.muted{color:var(--muted);font-size:11px}.good{color:var(--g)}.bad{color:#b64242}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.pill{font-size:10px;padding:3px 7px;background:#e7f3ef;color:var(--g);border-radius:20px}.notice{font-size:12px;color:var(--muted);line-height:1.5}.status{font-size:11px;color:#c8ddd7}
+</style></head><body>
+<header><h1>📦 My Stock Manager</h1><p>Online · Multi-user · Real-time stock synchronization</p><div class="status" id="connection">Connecting...</div></header>
+<main>
+<section id="login" class="card">
+ <h2>Login ဝင်ရန်</h2>
+ <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="your@email.com">
+ <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+ <button class="primary" id="loginBtn">Login</button>
+ <button class="secondary" id="showRegister" type="button" style="width:100%;margin-top:10px">Staff Account အသစ်ဖွင့်ရန်</button>
+ <div id="registerBox" class="hidden">
+  <h2 style="margin-top:18px">Staff Register</h2>
+  <label>Email</label><input id="regEmail" type="email" autocomplete="email" placeholder="staff@email.com">
+  <label>Password (အနည်းဆုံး ၆ လုံး)</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="Password">
+  <label>Password ထပ်ထည့်ပါ</label><input id="regPassword2" type="password" autocomplete="new-password" placeholder="Password ထပ်ထည့်ပါ">
+  <button class="primary" id="registerBtn">Account ဖွင့်မယ်</button>
+  <p class="notice">Register အောင်မြင်တာနဲ့ Staff အဖြစ် အလိုအလျောက် အသုံးပြုနိုင်ပါမယ်။</p>
+ </div>
+ <p id="loginError" class="bad"></p>
+</section>
+<section id="app" class="hidden">
+ <div class="card row"><div><b id="welcome">User</b><div class="muted" id="role"></div></div><button class="secondary" id="logout">Logout</button></div>
+ <div class="grid card"><div class="stat"><small>Products</small><b id="nProducts">29</b></div><div class="stat"><small>လက်ကျန်စုစုပေါင်း</small><b id="nBalance">0</b></div><div class="stat"><small>Stock In</small><b class="good" id="nIn">0</b></div><div class="stat"><small>Stock Out</small><b class="bad" id="nOut">0</b></div></div>
+ <div class="nav"><button class="active" data-page="stock">လက်ကျန်</button><button data-page="movement">အဝင်/အထွက်</button><button data-page="products">Product</button><button data-page="history">မှတ်တမ်း</button></div>
+ <section class="card page" id="stock"><h2>လက်ရှိ Stock</h2><input id="search" placeholder="Product ရှာရန်"><div id="stockList"></div></section>
+ <section class="card page hidden" id="movement"><h2>Stock အဝင် / အထွက်</h2><label>Product</label><select id="productSelect"></select><div class="row"><div><label>အမျိုးအစား</label><select id="movementType"><option value="IN">Stock In</option><option value="OUT">Stock Out</option></select></div><div><label>Quantity</label><input id="quantity" type="number" min="1" step="1"></div></div><label>နေ့စွဲ</label><input id="movementDate" type="date"><label>မှတ်ချက်</label><input id="note" placeholder="Optional"><button class="primary" id="saveMovement">စာရင်းသွင်းမယ်</button><p class="notice">Stock အထွက်မလုပ်မီ လက်ကျန်ကို စစ်ဆေးပေးမည်။</p></section>
+ <section class="card page hidden" id="products"><h2>Product အသစ်ထည့်ရန်</h2><div class="row"><div><label>Code</label><input id="pCode"></div><div><label>Unit</label><input id="pUnit" value="Box"></div></div><label>Product အမည်</label><input id="pName"><label>စတင်လက်ကျန်</label><input id="pOpening" type="number" min="0" value="0"><button class="primary admin-only" id="addProduct">Product ထည့်ရန် (Admin)</button><div id="productList"></div></section>
+ <section class="card page hidden" id="history"><h2>Stock မှတ်တမ်း</h2><label>နေ့စွဲဖြင့် စစ်ရန်</label><input id="filterDate" type="date"><div id="historyList"></div><button class="secondary" id="csv">Excel CSV Export</button></section>
+ <section class="card admin-only"><h2>Staff စာရင်း</h2><p class="notice">Staff များသည် Login စာမျက်နှာရှိ “Staff Account အသစ်ဖွင့်ရန်” ကိုနှိပ်ပြီး ကိုယ်တိုင် Register လုပ်နိုင်ပါသည်။ Register လုပ်ပြီးသည်နှင့် staff အဖြစ် အလိုအလျောက် အသုံးပြုနိုင်ပါသည်။</p><div id="usersList"></div></section>
+</section>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,addDoc,runTransaction,onSnapshot,query,orderBy,serverTimestamp,setDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+const $=id=>document.getElementById(id);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const seed=[["BS0001","Bone Up"],["BS0002","Osteo-Plus"],["BS0004","Bonex"],["CS0002","Gesta Care"],["CS0003","Ferro Care"],["CS0004","V Care"],["CS0005","XX Care"],["CS0006","Uro Care"],["GI0001","Gi Lact"],["GI0003","Diazinc"],["GI0004","Tummy Care"],["MV0001","Nutramin"],["MV0004","Nutrikid Syrup"],["MV0005","Maxivita"],["MV0006","Bluconaz (New)"],["MV0007","Vitanaz"],["MV0008","Immune C"],["MV0009","Omega - 3"],["MV0010","Nutrikid Chewable"],["MV0011","Nazco Ferrokids"],["MV0012","CC Vita"],["OS0001","Liver Plus"],["OS0002","Melatonaz"],["OS0003","Pinkonaz"],["OS0004","E Vit"],["OS0005","Bcomax"],["OS0006","Biotas"],["OS0007","Ketopha"],["OS0008","Ferro Lact"]];
+let me=null,role="staff",products=[],movements=[],unsubs=[];
+const say=(id,msg)=>$(id).textContent=msg;
+function listen(){
+ unsubs.forEach(f=>f());unsubs=[];
+ unsubs.push(onSnapshot(collection(db,"products"),s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>say("connection","Database error: "+e.message)));
+ unsubs.push(onSnapshot(query(collection(db,"movements"),orderBy("createdAt","desc")),s=>{movements=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>say("connection","Movement sync error: "+e.message)));
+ unsubs.push(onSnapshot(collection(db,"users"),s=>{if(role==="admin")$("usersList").innerHTML=s.docs.map(d=>`<div class="item"><span>${d.id}</span><b>${d.data().role||"staff"}</b></div>`).join("")}));
+ say("connection","● Online · Real-time sync enabled");
+}
+function bal(p){return Number(p.opening||0)+movements.filter(m=>m.productId===p.id).reduce((n,m)=>n+(m.type==="IN"?Number(m.qty):-Number(m.qty)),0)}
+function render(){
+ $("nProducts").textContent=products.length;$("nBalance").textContent=products.reduce((n,p)=>n+bal(p),0);
+ $("nIn").textContent=movements.filter(m=>m.type==="IN").reduce((n,m)=>n+Number(m.qty),0);$("nOut").textContent=movements.filter(m=>m.type==="OUT").reduce((n,m)=>n+Number(m.qty),0);
+ const q=$("search").value.toLowerCase();
+ $("stockList").innerHTML=products.filter(p=>(p.name+" "+p.code).toLowerCase().includes(q)).map(p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="muted">${esc(p.code)} · ${esc(p.unit)}</div></div><b>${bal(p)}</b></div>`).join("");
+ $("productSelect").innerHTML=products.map(p=>`<option value="${p.id}">${esc(p.code)} · ${esc(p.name)} (${bal(p)} ${esc(p.unit)})</option>`).join("");
+ $("productList").innerHTML=products.map(p=>`<div class="item"><span>${esc(p.code)} · ${esc(p.name)} <small class="muted">${esc(p.unit)}</small></span><b>${bal(p)}</b></div>`).join("");
+ const fd=$("filterDate").value;
+ $("historyList").innerHTML=movements.filter(m=>!fd||m.date===fd).map(m=>`<div class="item"><div><b>${esc(m.productName)}</b><div class="muted">${esc(m.date)} · ${esc(m.byEmail||"")}</div></div><b class="${m.type==="IN"?"good":"bad"}">${m.type==="IN"?"+":"−"}${m.qty}</b></div>`).join("")||'<p class="muted">မှတ်တမ်းမရှိသေးပါ။</p>';
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function seedProducts(){const snap=await getDoc(doc(db,"settings","seeded"));if(snap.exists())return;await runTransaction(db,async tx=>{const mark=await tx.get(doc(db,"settings","seeded"));if(mark.exists())return;for(const [i,p] of seed.entries())tx.set(doc(db,"products",p[0]),{code:p[0],name:p[1],unit:"Box",opening:0,createdAt:serverTimestamp()});tx.set(doc(db,"settings","seeded"),{done:true,at:serverTimestamp()})})}
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginError").textContent=""}catch(e){$("loginError").textContent="Login မအောင်မြင်ပါ။ Email/Password စစ်ဆေးပါ။"}};
+$("showRegister").onclick=()=>{$("registerBox").classList.toggle("hidden");$("loginError").textContent="";};
+$("registerBtn").onclick=async()=>{
+ const email=$("regEmail").value.trim().toLowerCase(),password=$("regPassword").value,password2=$("regPassword2").value;
+ if(!email||!password)return $("loginError").textContent="Email နဲ့ Password ဖြည့်ပါ။";
+ if(password.length<6)return $("loginError").textContent="Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။";
+ if(password!==password2)return $("loginError").textContent="Password နှစ်ခု မတူပါ။";
+ $("registerBtn").disabled=true;
+ try{
+  const cred=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",cred.user.uid),{role:"staff",email:cred.user.email,createdAt:serverTimestamp()});
+  $("loginError").textContent="Staff Account ဖွင့်ပြီးပါပြီ။";
+ }catch(e){
+  $("loginError").textContent=e.code==="auth/email-already-in-use"?"ဒီ Email ကို အသုံးပြုပြီးသားပါ။":(e.code==="permission-denied"?"Firestore Rules အသစ်ကို Publish လုပ်ပြီး ပြန်စမ်းပါ။":"Account ဖွင့်မရပါ။ "+e.message);
+  if(auth.currentUser && !auth.currentUser.emailVerified) { /* retain session so user can retry profile creation */ }
+ }finally{$("registerBtn").disabled=false;}
+};
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{unsubs.forEach(f=>f());unsubs=[];me=user;if(!user){$("login").classList.remove("hidden");$("app").classList.add("hidden");return}
+ try{let u=await getDoc(doc(db,"users",user.uid));for(let attempt=0;!u.exists()&&attempt<10;attempt++){await new Promise(resolve=>setTimeout(resolve,300));u=await getDoc(doc(db,"users",user.uid));}if(!u.exists())throw Error("User role မသတ်မှတ်ရသေးပါ။");role=u.data().role||"staff";$("login").classList.add("hidden");$("app").classList.remove("hidden");say("welcome",user.email);say("role",role==="admin"?"Administrator":"Staff");document.querySelectorAll(".admin-only").forEach(x=>x.classList.toggle("hidden",role!=="admin"));await seedProducts();listen()}catch(e){alert(e.message);await signOut(auth)}});
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.page))});
+$("search").oninput=render;$("filterDate").onchange=render;$("movementDate").value=new Date().toISOString().slice(0,10);
+$("saveMovement").onclick=async()=>{const p=products.find(x=>x.id===$("productSelect").value),qty=Number($("quantity").value),type=$("movementType").value;if(!p||!Number.isInteger(qty)||qty<=0)return alert("Quantity မှန်ကန်စွာထည့်ပါ။");try{await runTransaction(db,async tx=>{const fresh=await tx.get(doc(db,"products",p.id));if(!fresh.exists())throw Error("Product မရှိတော့ပါ။");const current=Number(fresh.data().opening||0)+movements.filter(m=>m.productId===p.id).reduce((n,m)=>n+(m.type==="IN"?Number(m.qty):-Number(m.qty)),0);if(type==="OUT"&&qty>current)throw Error("လက်ကျန်မလုံလောက်ပါ။");const ref=doc(collection(db,"movements"));tx.set(ref,{productId:p.id,productCode:p.code,productName:p.name,type,qty,date:$("movementDate").value, note:$("note").value.trim(),byUid:me.uid,byEmail:me.email,createdAt:serverTimestamp()})});$("quantity").value="";$("note").value="";alert("စာရင်းသွင်းပြီးပါပြီ။")}catch(e){alert(e.message)}};
+$("addProduct").onclick=async()=>{const code=$("pCode").value.trim(),name=$("pName").value.trim(),unit=$("pUnit").value.trim(),opening=Number($("pOpening").value);if(!code||!name||!unit||!Number.isInteger(opening)||opening<0)return alert("အချက်အလက်မှန်ကန်စွာထည့်ပါ။");try{await setDoc(doc(db,"products",code),{code,name,unit,opening,createdAt:serverTimestamp()},{merge:false});$("pCode").value=$("pName").value="";$("pOpening").value="0";alert("Product ထည့်ပြီးပါပြီ။")}catch(e){alert(e.message)}};
+$("csv").onclick=()=>{const rows=[["Date","Code","Product","Type","Quantity","User","Note"],...movements.map(m=>[m.date,m.productCode,m.productName,m.type,m.qty,m.byEmail,m.note||""])];const csv="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="stock-report.csv";a.click();URL.revokeObjectURL(a.href)};
+</script></body></html>

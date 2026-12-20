@@ -1,0 +1,16 @@
+ဖုန်းတစ်လုံးတည်းဖြင့် APK ထုတ်ရန် (GitHub Actions)
+
+ဒီ project ထဲတွင် .github/workflows/build-apk.yml ထည့်ပေးထားသည်။ GitHub က cloud ပေါ်တွင် APK ကို build ပေးမည်။
+
+1. GitHub account ရှိရမည်။ မရှိလျှင် github.com တွင် ဖွင့်ပါ။
+2. ZIP ကို Extract လုပ်ပြီး Android_APK_Project/MyStockManager_APK_Project folder ထဲက ဖိုင်အားလုံးကို GitHub repository အသစ်တစ်ခုသို့ upload လုပ်ပါ။
+3. GitHub repository ၏ Actions tab ကိုဖွင့်ပါ။ ပထမဆုံး workflow run ကို ခွင့်ပြုရန် မေးလာလျှင် I understand my workflows, go ahead and enable them ကိုနှိပ်ပါ။
+4. ဘယ်ဘက်ရှိ Build My Stock Manager APK ကိုရွေးပါ။ Run workflow ကိုနှိပ်ပြီး အစိမ်းရောင် Run workflow ကိုထပ်နှိပ်ပါ။
+5. Build ပြီးလျှင် workflow run ကိုဖွင့်၊ Artifacts အောက်က MyStockManager-debug-apk ကို download လုပ်ပါ။
+6. ZIP ကိုဖွင့်ပြီး app-debug.apk ကို Android ဖုန်းတွင် install လုပ်ပါ။ Android က မေးလျှင် ယုံကြည်ရသော ကိုယ်ပိုင် build ဖြစ်ကြောင်း သေချာပြီးမှ install ခွင့်ပြုပါ။
+
+မှတ်ချက်များ
+- ဒီ workflow သည် Debug APK ကို build လုပ်ရန်ဖြစ်သည်။ Play Store တင်ရန် signed release APK/AAB မဟုတ်ပါ။
+- GitHub Actions တွင် build မအောင်မြင်ပါက error log ကို screenshot ပို့ပါ။
+- Firebase config သည် www/firebase-config.js ထဲတွင် ထည့်ထားပြီးသားဖြစ်သည်။
+- APK ကို ကိုယ်တိုင် download/install မလုပ်မချင်း ဖုန်းထဲက app အဟောင်းကို အလိုအလျောက် update မလုပ်ပါ။

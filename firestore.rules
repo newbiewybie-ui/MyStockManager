@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function activeUser() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function admin() {
+      return activeUser() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    match /users/{uid} {
+      allow read: if admin() || (signedIn() && request.auth.uid == uid);
+      // Public self-registration can ONLY create a staff profile for the signed-in UID.
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["role", "email", "createdAt"])
+        && request.resource.data.role == "staff"
+        && request.resource.data.email == request.auth.token.email;
+      allow update, delete: if false;
+    }
+
+    match /products/{productId} {
+      allow read: if activeUser();
+      allow create, update, delete: if admin();
+    }
+    match /movements/{movementId} {
+      allow read: if activeUser();
+      allow create: if activeUser()
+        && request.resource.data.byUid == request.auth.uid
+        && request.resource.data.qty is int
+        && request.resource.data.qty > 0
+        && request.resource.data.type in ["IN", "OUT"];
+      allow update, delete: if admin();
+    }
+    match /settings/{id} {
+      allow read: if activeUser();
+      allow write: if admin();
+    }
+  }
+}

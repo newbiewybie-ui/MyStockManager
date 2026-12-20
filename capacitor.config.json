@@ -1,0 +1,8 @@
+{
+  "appId": "com.nazco.warehouse",
+  "appName": "My Stock Manager",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
